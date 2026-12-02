@@ -2,13 +2,14 @@ export interface PlatformDownload {
   id: 'pc' | 'android';
   title: string;
   subtitle: string;
+  lastUpdated: string;
   buttonLabel: string;
   url: string;
 }
 
 export const SITE_LINKS = {
-  pcDownloadUrl: 'https://www.mediafire.com/file/ztp8x5vvuqghhrl/Animax+Latino+PC.exe/file',
-  androidDownloadUrl: 'https://www.mediafire.com/file/xqu1dqwhml3a72e/AnimaxLA.apk/file',
+  pcDownloadUrl: 'https://www.mediafire.com/file/akl4exbltzstdi1/animaxla.exe/file',
+  androidDownloadUrl: 'https://www.mediafire.com/file/izum1wuugyhpnn1/AnimaxLA.apk/file',
   telegramGroupUrl: 'https://t.me/+Yl-DGNvCDCk4MGI5',
   paypalEmail: 'yonnielruiz@gmail.com',
   binanceEmail: 'yonnieljose123@gmail.com',
@@ -19,6 +20,7 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
     id: 'pc',
     title: 'Computadora (PC)',
     subtitle: 'Windows 10 o superior · Fase Beta',
+    lastUpdated: '02/12/2026',
     buttonLabel: 'Descargar para PC',
     url: SITE_LINKS.pcDownloadUrl,
   },
@@ -26,6 +28,7 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
     id: 'android',
     title: 'Android Beta',
     subtitle: 'Android · Dispositivo móvil · Fase Beta',
+    lastUpdated: '02/12/2026',
     buttonLabel: 'Descargar Android Beta',
     url: SITE_LINKS.androidDownloadUrl,
   },

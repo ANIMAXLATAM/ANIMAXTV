@@ -67,6 +67,9 @@ export function HeroSection() {
                       <div>
                         <h3 className="text-lg font-bold text-white">{platform.title}</h3>
                         <p className="text-xs text-slate-300">{platform.subtitle}</p>
+                        <p className="mt-1 text-xs font-medium text-[#38BDF8]">
+                          Última actualización: {platform.lastUpdated}
+                        </p>
                       </div>
                     </div>
 
