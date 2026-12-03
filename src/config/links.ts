@@ -8,7 +8,7 @@ export interface PlatformDownload {
 }
 
 export const SITE_LINKS = {
-  pcDownloadUrl: 'https://www.mediafire.com/file/848xha5tggenwqa/Animax+Latino.exe/file',
+  pcDownloadUrl: 'https://www.mediafire.com/file/30wg567a8enrsy8/Animax+Latino.exe/file',
   androidDownloadUrl: 'https://www.mediafire.com/file/gxi1t0t56cwcn4a/AnimaxAPP.apk/file',
   telegramGroupUrl: 'https://t.me/+Yl-DGNvCDCk4MGI5',
   paypalEmail: 'yonnielruiz@gmail.com',
