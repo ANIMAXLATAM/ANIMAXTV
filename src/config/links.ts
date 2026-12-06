@@ -8,7 +8,7 @@ export interface PlatformDownload {
 }
 
 export const SITE_LINKS = {
-  pcDownloadUrl: 'https://www.mediafire.com/file/30wg567a8enrsy8/Animax+Latino.exe/file',
+  pcDownloadUrl: 'https://drive.google.com/file/d/1TCbDXy4lFrFvtlkY_ACABh7CuVZ4-qDd/view?usp=sharing',
   androidDownloadUrl: 'https://www.mediafire.com/file/gxi1t0t56cwcn4a/AnimaxAPP.apk/file',
   telegramGroupUrl: 'https://t.me/+Yl-DGNvCDCk4MGI5',
   paypalEmail: 'yonnielruiz@gmail.com',
@@ -20,7 +20,7 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
     id: 'pc',
     title: 'Computadora (PC)',
     subtitle: 'Windows 10 o superior · Fase Beta',
-    lastUpdated: '03/12/2026',
+    lastUpdated: '06/12/2026',
     buttonLabel: 'Descargar para PC',
     url: SITE_LINKS.pcDownloadUrl,
   },
