@@ -8,7 +8,7 @@ export interface PlatformDownload {
 }
 
 export const SITE_LINKS = {
-  pcDownloadUrl: 'https://drive.google.com/file/d/1TCbDXy4lFrFvtlkY_ACABh7CuVZ4-qDd/view?usp=sharing',
+  pcDownloadUrl: 'https://mega.nz/file/gNFWCIZY#TzrMM95WeoyRlpDgj7UeovQlR2iT3CeAmv5PPQCG3J8',
   androidDownloadUrl: 'https://www.mediafire.com/file/gxi1t0t56cwcn4a/AnimaxAPP.apk/file',
   telegramGroupUrl: 'https://t.me/+Yl-DGNvCDCk4MGI5',
   paypalEmail: 'yonnielruiz@gmail.com',
@@ -20,7 +20,7 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
     id: 'pc',
     title: 'Computadora (PC)',
     subtitle: 'Windows 10 o superior · Fase Beta',
-    lastUpdated: '06/12/2026',
+    lastUpdated: '07/12/2026',
     buttonLabel: 'Descargar para PC',
     url: SITE_LINKS.pcDownloadUrl,
   },
