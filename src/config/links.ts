@@ -9,7 +9,7 @@ export interface PlatformDownload {
 
 export const SITE_LINKS = {
   pcDownloadUrl: 'https://mega.nz/file/sVF0HLRT#uw5oJ5uUVlLQdUG1oZ2y2ibMTyB4j5BqSHkGKC2JF-o',
-  androidDownloadUrl: 'https://www.mediafire.com/file/gxi1t0t56cwcn4a/AnimaxAPP.apk/file',
+  androidDownloadUrl: 'https://www.mediafire.com/file/h6m53w4v97dxf66/AnimaxLA+APP.apk/file',
   telegramGroupUrl: 'https://t.me/+Yl-DGNvCDCk4MGI5',
   paypalEmail: 'yonnielruiz@gmail.com',
   binanceEmail: 'yonnieljose123@gmail.com',
@@ -59,4 +59,5 @@ const BASE = import.meta.env.BASE_URL;
 export const ASSETS = {
   logo: `${BASE}assets/aistudio/Animax_logo.svg_e6b48e84.png`,
   collageBackground: `${BASE}assets/aistudio/FB_IMG_1796081854263_e27af9d1.jpg`,
+  promoBanner: `${BASE}assets/aistudio/anchoo_db4e12ea.jpeg`,
 };
