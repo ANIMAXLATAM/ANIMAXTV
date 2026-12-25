@@ -28,7 +28,7 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
     id: 'android',
     title: 'Android Beta',
     subtitle: 'Android · Dispositivo móvil · Fase Beta',
-    lastUpdated: '02/12/2026',
+    lastUpdated: '25/12/2026',
     buttonLabel: 'Descargar Android Beta',
     url: SITE_LINKS.androidDownloadUrl,
   },
