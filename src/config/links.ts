@@ -9,7 +9,7 @@ export interface PlatformDownload {
 
 export const SITE_LINKS = {
   pcDownloadUrl: 'https://mega.nz/file/sVF0HLRT#uw5oJ5uUVlLQdUG1oZ2y2ibMTyB4j5BqSHkGKC2JF-o',
-  androidDownloadUrl: 'https://www.mediafire.com/file/h6m53w4v97dxf66/AnimaxLA+APP.apk/file',
+  androidDownloadUrl: 'https://www.mediafire.com/file/k3v5gd960za8vf6/Animax+APP.apk/file',
   telegramGroupUrl: 'https://t.me/+Yl-DGNvCDCk4MGI5',
   paypalEmail: 'yonnielruiz@gmail.com',
   binanceEmail: 'yonnieljose123@gmail.com',
