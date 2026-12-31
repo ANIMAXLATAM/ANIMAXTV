@@ -1,8 +1,31 @@
-import { AlertTriangle, Download, MessageCircle, Monitor, Smartphone } from 'lucide-react';
+import { useState } from 'react';
+import {
+  AlertTriangle,
+  Calendar,
+  Check,
+  Copy,
+  Download,
+  MessageCircle,
+  Monitor,
+  Smartphone,
+  Tv,
+} from 'lucide-react';
 import { ASSETS, PLATFORM_DOWNLOADS, SITE_LINKS } from '../config/links';
 import { NetflixCollageBackdrop } from './NetflixCollageBackdrop';
 
 export function HeroSection() {
+  const [copiedCode, setCopiedCode] = useState(false);
+
+  const handleCopyCode = async (code: string) => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2200);
+    } catch {
+      setCopiedCode(false);
+    }
+  };
+
   return (
     <section
       id="inicio"
@@ -28,7 +51,7 @@ export function HeroSection() {
             style={{ fontSize: 'clamp(2.1rem, 4vw, 3.5rem)' }}
             className="text-balance font-extrabold leading-[1.08] tracking-tight text-white"
           >
-            ¡Animax Latinoamérica ya está disponible para PC y Android en fase beta!
+            ¡Animax Latinoamérica ya está disponible para PC, Android y Android TV en fase beta!
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
@@ -46,20 +69,23 @@ export function HeroSection() {
               mejorar!
             </p>
           </div>
+        </div>
 
-          {/* Botones de descarga debajo de PC y Android */}
-          <div id="descargas" className="mt-9 scroll-mt-24">
-            <h2 className="text-lg font-bold text-white sm:text-xl">Links de descarga</h2>
+        {/* Botones de descarga debajo de PC, Android y Android TV / TV Box */}
+        <div id="descargas" className="mt-9 max-w-5xl scroll-mt-24">
+          <h2 className="text-lg font-bold text-white sm:text-xl">Links de descarga</h2>
 
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {PLATFORM_DOWNLOADS.map((platform) => {
-                const Icon = platform.id === 'pc' ? Monitor : Smartphone;
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {PLATFORM_DOWNLOADS.map((platform) => {
+              const Icon =
+                platform.id === 'pc' ? Monitor : platform.id === 'android' ? Smartphone : Tv;
 
-                return (
-                  <div
-                    key={platform.id}
-                    className="flex flex-col justify-between rounded-xl border border-white/15 bg-[#0C111B]/92 p-5 backdrop-blur-md transition-colors duration-150 hover:border-[#1D9BF0]/60"
-                  >
+              return (
+                <div
+                  key={platform.id}
+                  className="flex flex-col justify-between rounded-xl border border-white/15 bg-[#0C111B]/92 p-5 backdrop-blur-md transition-colors duration-150 hover:border-[#1D9BF0]/60"
+                >
+                  <div>
                     <div className="flex items-center gap-3">
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#0076C8]/25 text-[#38BDF8]">
                         <Icon className="h-5 w-5" />
@@ -67,13 +93,48 @@ export function HeroSection() {
                       <div>
                         <h3 className="text-lg font-bold text-white">{platform.title}</h3>
                         <p className="text-xs text-slate-300">{platform.subtitle}</p>
-                        <p className="mt-1 text-xs font-medium text-[#38BDF8]">
-                          Última actualización: {platform.lastUpdated}
-                        </p>
                       </div>
                     </div>
 
-                    <div className="mt-5">
+                    {platform.updatedAt && (
+                      <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-sky-300">
+                        <Calendar className="h-3.5 w-3.5 shrink-0" />
+                        <span>Actualizado: {platform.updatedAt}</span>
+                      </div>
+                    )}
+
+                    {platform.downloaderCode && (
+                      <div className="mt-3.5 rounded-lg border border-white/10 bg-[#080B11] px-3 py-2 text-center">
+                        <p className="text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+                          Código Downloader
+                        </p>
+                        <p className="mt-0.5 font-mono text-xl font-bold tracking-[0.18em] text-sky-300 select-all">
+                          {platform.downloaderCode}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="mt-5">
+                    {platform.downloaderCode ? (
+                      <button
+                        type="button"
+                        onClick={() => handleCopyCode(platform.downloaderCode!)}
+                        className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#0076C8] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#0D88DE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D9BF0]"
+                      >
+                        {copiedCode ? (
+                          <>
+                            <Check className="h-4 w-4 shrink-0" />
+                            <span>Código copiado</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-4 w-4 shrink-0" />
+                            <span>{platform.buttonLabel}</span>
+                          </>
+                        )}
+                      </button>
+                    ) : (
                       <a
                         href={platform.url}
                         target="_blank"
@@ -83,27 +144,27 @@ export function HeroSection() {
                         <Download className="h-4 w-4 shrink-0" />
                         <span>{platform.buttonLabel}</span>
                       </a>
-                    </div>
+                    )}
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })}
+          </div>
 
-            {/* Acceso directo al grupo de Telegram */}
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/12 bg-[#0C111B]/88 px-5 py-3.5 backdrop-blur-md">
-              <p className="text-sm font-medium text-slate-200">
-                Reporta bugs y sugerencias directamente en nuestro grupo de Telegram:
-              </p>
-              <a
-                href={SITE_LINKS.telegramGroupUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-sky-400/40 bg-[#0076C8]/20 px-4 py-2 text-sm font-semibold text-sky-200 transition-colors duration-150 hover:bg-[#0076C8] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D9BF0]"
-              >
-                <MessageCircle className="h-4 w-4 shrink-0" />
-                <span>Unirse a Telegram</span>
-              </a>
-            </div>
+          {/* Acceso directo al grupo de Telegram */}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/12 bg-[#0C111B]/88 px-5 py-3.5 backdrop-blur-md">
+            <p className="text-sm font-medium text-slate-200">
+              Reporta bugs y sugerencias directamente en nuestro grupo de Telegram:
+            </p>
+            <a
+              href={SITE_LINKS.telegramGroupUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-sky-400/40 bg-[#0076C8]/20 px-4 py-2 text-sm font-semibold text-sky-200 transition-colors duration-150 hover:bg-[#0076C8] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D9BF0]"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0" />
+              <span>Unirse a Telegram</span>
+            </a>
           </div>
         </div>
       </div>
