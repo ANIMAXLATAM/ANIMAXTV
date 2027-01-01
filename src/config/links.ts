@@ -9,7 +9,8 @@ export interface PlatformDownload {
 }
 
 export const SITE_LINKS = {
-  pcDownloadUrl: 'https://www.mediafire.com/file/ztp8x5vvuqghhrl/Animax+Latino+PC.exe/file',
+  pcDownloadUrl: 'https://mega.nz/file/sVF0HLRT#uw5oJ5uUVlLQdUG1oZ2y2ibMTyB4j5BqSHkGKC2JF-o',
+  pcUpdatedAt: '31/12/2026',
   androidDownloadUrl: 'https://www.mediafire.com/file/k3v5gd960za8vf6/Animax_APP.apk/file',
   androidUpdatedAt: '29/12/2026',
   androidTvUpdatedAt: '29/12/2026',
@@ -24,6 +25,7 @@ export const PLATFORM_DOWNLOADS: PlatformDownload[] = [
     id: 'pc',
     title: 'Computadora (PC)',
     subtitle: 'Windows 10 o superior · Fase Beta',
+    updatedAt: SITE_LINKS.pcUpdatedAt,
     buttonLabel: 'Descargar para PC',
     url: SITE_LINKS.pcDownloadUrl,
   },
@@ -52,7 +54,7 @@ Queremos que toda la comunidad pruebe la aplicación desde ya, explore el proyec
 ⚠️ Importante: Al tratarse de una fase beta, pueden surgir fallos o cambios constantes. ¡Tu feedback es clave para mejorar!
 
 🔗 Links de descarga:
-💻 Computadora (PC - Windows 10 o superior): ${SITE_LINKS.pcDownloadUrl}
+💻 Computadora (PC - Windows 10 o superior, actualizado ${SITE_LINKS.pcUpdatedAt}): ${SITE_LINKS.pcDownloadUrl}
 📱 Android Beta (actualizado ${SITE_LINKS.androidUpdatedAt}): ${SITE_LINKS.androidDownloadUrl}
 📺 Android TV / TV Box (actualizado ${SITE_LINKS.androidTvUpdatedAt}) — Código Downloader: ${SITE_LINKS.androidTvDownloaderCode}
 💬 Reportar bugs y sugerencias (Telegram): ${SITE_LINKS.telegramGroupUrl}
